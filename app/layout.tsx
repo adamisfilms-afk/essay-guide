@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   title: "The Essay Guide — Master the Essay and Score 70+ in Section II",
   description:
     "The GAMSAT Section II essay-writing course: structured curriculum, essay feedback, mock exams, and a community of aspiring medical students.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
