@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { getSession } from "@/lib/auth/session";
+import { signOut } from "@/app/login/actions";
 
 const NAV_LINKS = [
   { href: "/#curriculum", label: "Course" },
@@ -11,7 +13,9 @@ const NAV_LINKS = [
   { href: "/community", label: "Community" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const session = await getSession();
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface-2/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
@@ -42,17 +46,31 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            size="lg"
-            className="shrink-0"
-            nativeButton={false}
-            render={
-              <Link href="/checkout">
-                Enrol Now
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            }
-          />
+          {session ? (
+            <>
+              <Button variant="outline" nativeButton={false} render={<Link href="/dashboard">Dashboard</Link>} />
+              <form action={signOut}>
+                <Button variant="ghost" type="submit">
+                  Sign out
+                </Button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" nativeButton={false} render={<Link href="/login">Sign in</Link>} />
+              <Button
+                size="lg"
+                className="shrink-0"
+                nativeButton={false}
+                render={
+                  <Link href="/checkout">
+                    Enrol Now
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                }
+              />
+            </>
+          )}
           <MobileNav links={NAV_LINKS} />
         </div>
       </div>
