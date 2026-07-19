@@ -1,0 +1,46 @@
+import { Card } from "@/components/ui/card";
+import { WalletIcon, ListChecksIcon, UsersIcon, FileCheckIcon } from "lucide-react";
+
+const VALUE_PROPS = [
+  {
+    icon: WalletIcon,
+    title: "Affordable",
+    description: "One clear price for the full course, with feedback and mock exams as optional add-ons.",
+  },
+  {
+    icon: ListChecksIcon,
+    title: "Structured curriculum",
+    description: "4 chapters, 18 lessons, built around a repeatable essay-writing system for Section II.",
+  },
+  {
+    icon: UsersIcon,
+    title: "Community",
+    description: "A forum to ask questions, share drafts, and see how other students are approaching the exam.",
+  },
+  {
+    icon: FileCheckIcon,
+    title: "Extra tools",
+    description: "Essay feedback credits and simulated mock exams when you're ready to test yourself.",
+  },
+];
+
+export function ValueProps() {
+  return (
+    <section id="features" className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="text-3xl text-ink-900 sm:text-4xl">Everything you need for Section II</h2>
+      </div>
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {VALUE_PROPS.map(({ icon: Icon, title, description }) => (
+          <Card key={title} className="flex flex-col gap-3 p-6 shadow-sm">
+            <div className="flex size-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+              <Icon className="size-5" />
+            </div>
+            <h3 className="text-lg text-ink-900">{title}</h3>
+            <p className="text-sm text-ink-600">{description}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+}

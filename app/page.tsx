@@ -1,46 +1,35 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { VideoEmbed } from "@/components/video-embed";
-import Link from "next/link";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { Hero } from "@/components/marketing/hero";
+import { VideoSection } from "@/components/marketing/video-section";
+import { StatsRow } from "@/components/marketing/stats-row";
+import { ValueProps } from "@/components/marketing/value-props";
+import { CurriculumAccordion } from "@/components/marketing/curriculum-accordion";
+import { BioSection } from "@/components/marketing/bio-section";
+import { TestimonialsSection } from "@/components/marketing/testimonials-section";
+import { PricingSection } from "@/components/marketing/pricing-section";
+import { FaqAccordion } from "@/components/marketing/faq-accordion";
+import { FinalCta } from "@/components/marketing/final-cta";
 
-export default function Home() {
+export default async function Home() {
+  const db = createAdminClient();
+  const { data: products } = await db
+    .from("products")
+    .select("slug, name, price_aud_cents, feedback_credits, grants_mock_exam, active")
+    .eq("active", true)
+    .order("price_aud_cents", { ascending: true });
+
   return (
-    <section className="mx-auto grid max-w-[1120px] gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center">
-      <div className="flex flex-col items-start gap-6">
-        <h1 className="max-w-2xl text-4xl text-ink-900 sm:text-5xl">
-          Master the Essay and Score 70+ in Section II.
-        </h1>
-        <p className="max-w-xl text-lg text-ink-600">
-          The GAMSAT Section II essay course is moving to a brand new home.
-          This page is a foundation build &mdash; the full marketing page
-          lands next.
-        </p>
-        <div className="flex gap-3">
-          <Button
-            size="lg"
-            nativeButton={false}
-            render={
-              <Link href="/checkout">
-                Enrol Now <span aria-hidden="true">&rarr;</span>
-              </Link>
-            }
-          />
-          <Button variant="outline" size="lg">
-            See what&apos;s inside
-          </Button>
-        </div>
-
-        <Card className="mt-2 w-full max-w-md p-6 text-sm text-ink-600 shadow-sm">
-          Design system + data model foundation (M1) is in place. Landing
-          page content, checkout, LMS, and community come in the next
-          milestones.
-        </Card>
-      </div>
-
-      <VideoEmbed
-        youtubeId="hamWYJuG6J0"
-        title="The Essay Guide — course introduction"
-      />
-    </section>
+    <>
+      <Hero />
+      <VideoSection />
+      <StatsRow />
+      <ValueProps />
+      <CurriculumAccordion />
+      <BioSection />
+      <TestimonialsSection />
+      <PricingSection products={products ?? []} />
+      <FaqAccordion />
+      <FinalCta />
+    </>
   );
 }
