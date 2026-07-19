@@ -28,9 +28,9 @@ export function PricingSection({ products }: { products: Product[] }) {
   const ordered = course ? [course, ...rest] : products;
 
   return (
-    <section className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
+    <section id="pricing" className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Pricing</h2>
+        <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Enrol Now</h2>
         <p className="mt-3 text-ink-600">
           Any purchase grants full access to the LMS and community.
         </p>

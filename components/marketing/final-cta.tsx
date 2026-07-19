@@ -15,7 +15,7 @@ export function FinalCta() {
           className="bg-white text-brand-900 hover:bg-white/90"
           nativeButton={false}
           render={
-            <Link href="/checkout">
+            <Link href="/#pricing">
               Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
             </Link>
           }

@@ -16,13 +16,13 @@ export function SiteFooter() {
           <Image
             src="/logo-wide.png"
             alt="The Essay Guide"
-            width={160}
-            height={32}
-            className="h-7 w-auto"
+            width={320}
+            height={64}
+            className="h-14 w-auto"
           />
         </div>
 
-        <nav className="flex flex-wrap gap-x-6 gap-y-2">
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {FOOTER_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -32,6 +32,29 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <a
+            href="https://www.instagram.com/thegamsatguide"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="text-ink-600 transition-colors hover:text-brand-700"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
         </nav>
 
         <p className="text-sm text-ink-400">

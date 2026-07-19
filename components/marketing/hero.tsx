@@ -10,8 +10,9 @@ export function Hero() {
       <div className="mx-auto grid max-w-[1120px] gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col items-start gap-6">
           <h1 className="max-w-2xl text-4xl text-ink-900 sm:text-5xl">
+            Master Section II and{" "}
             <span className="relative inline-block">
-              Master Section II
+              Score 70+
               <svg
                 className="absolute -bottom-1 left-0 h-3 w-full sm:-bottom-2 sm:h-4"
                 viewBox="0 0 200 16"
@@ -27,7 +28,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            and Score 70+ in the GAMSAT.
+            in the GAMSAT.
           </h1>
           <p className="max-w-xl text-lg text-ink-600">
             A structured GAMSAT Section II course built around a repeatable
@@ -45,7 +46,7 @@ export function Hero() {
               size="xl"
               nativeButton={false}
               render={
-                <Link href="/checkout">
+                <Link href="/#pricing">
                   Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
                 </Link>
               }

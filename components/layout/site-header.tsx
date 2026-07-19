@@ -69,7 +69,7 @@ export async function SiteHeader() {
                 className="shrink-0 px-6"
                 nativeButton={false}
                 render={
-                  <Link href="/checkout">
+                  <Link href="/#pricing">
                     Enrol Now
                     <ArrowRightIcon className="size-4" aria-hidden="true" />
                   </Link>
