@@ -11,7 +11,7 @@ export function VideoSection() {
       </div>
       <VideoEmbed
         youtubeId="hamWYJuG6J0"
-        title="The Essay Guide — course introduction"
+        title="The Essay Guide - course introduction"
         className="mt-8"
       />
     </section>

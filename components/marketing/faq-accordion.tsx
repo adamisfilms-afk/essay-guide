@@ -14,17 +14,17 @@ const FAQS = [
   {
     question: "How long do I have access?",
     answer:
-      "Access to whatever you purchase doesn't expire — once you're enrolled, the course and community are yours to revisit as often as you like.",
+      "Access to whatever you purchase doesn't expire - once you're enrolled, the course and community are yours to revisit as often as you like.",
   },
   {
     question: "Is this only for Section II?",
     answer:
-      "Yes — this course is built specifically around GAMSAT Section II (the essay section), not the whole exam.",
+      "Yes - this course is built specifically around GAMSAT Section II (the essay section), not the whole exam.",
   },
   {
     question: "What's the difference between the course and essay feedback?",
     answer:
-      "The course teaches the system. Essay feedback is a separate add-on where you submit a practice essay and get it reviewed directly — you can buy single, 3-pack, or 5-pack credits.",
+      "The course teaches the system. Essay feedback is a separate add-on where you submit a practice essay and get it reviewed directly - you can buy single, 3-pack, or 5-pack credits.",
   },
   {
     question: "How do I get feedback on my essays?",

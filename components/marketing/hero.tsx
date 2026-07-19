@@ -12,12 +12,12 @@ export function Hero() {
           </h1>
           <p className="max-w-xl text-lg text-ink-600">
             A structured GAMSAT Section II course built around a repeatable
-            essay system &mdash; plus essay feedback, mock exams, and a
+            essay system - plus essay feedback, mock exams, and a
             community of students working toward the same score.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             <Button
-              size="lg"
+              size="xl"
               nativeButton={false}
               render={
                 <Link href="/checkout">
@@ -27,7 +27,7 @@ export function Hero() {
             />
             <Button
               variant="outline"
-              size="lg"
+              size="xl"
               nativeButton={false}
               render={<Link href="#watch-intro">See what&apos;s inside</Link>}
             />

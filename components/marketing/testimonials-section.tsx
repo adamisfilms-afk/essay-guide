@@ -32,7 +32,7 @@ export function TestimonialsSection() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl text-ink-900 sm:text-4xl">What students say</h2>
           <p className="mt-3 text-sm text-ink-600">
-            Sample testimonials shown while we collect real cohort reviews &mdash; not actual student feedback.
+            Sample testimonials shown while we collect real cohort reviews - not actual student feedback.
           </p>
         </div>
 

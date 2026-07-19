@@ -10,7 +10,7 @@ export function FinalCta() {
         </h2>
         <p className="text-brand-100">Full course access from $99.</p>
         <Button
-          size="lg"
+          size="xl"
           className="bg-white text-brand-900 hover:bg-white/90"
           nativeButton={false}
           render={

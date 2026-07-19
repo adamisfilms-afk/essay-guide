@@ -10,6 +10,10 @@ function formatAud(cents: number) {
   }).format(cents / 100);
 }
 
+function formatName(name: string) {
+  return name.replace(/—/g, "-");
+}
+
 type Product = {
   slug: string;
   name: string;
@@ -45,14 +49,14 @@ export function PricingSection({ products }: { products: Product[] }) {
                 </span>
               )}
               <div className="flex flex-col gap-1">
-                <h3 className="text-xl text-ink-900">{product.name}</h3>
+                <h3 className="text-xl text-ink-900">{formatName(product.name)}</h3>
                 <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
               </div>
               <ul className="flex flex-col gap-2 text-sm text-ink-600">
                 {isCourse && (
                   <li className="flex items-center gap-2">
                     <CheckIcon className="size-4 shrink-0 text-brand-700" />
-                    Full LMS access &mdash; 4 chapters, 18 lessons
+                    Full LMS access - 4 chapters, 18 lessons, plus 2 live workshops
                   </li>
                 )}
                 {product.feedback_credits > 0 && (
@@ -75,7 +79,7 @@ export function PricingSection({ products }: { products: Product[] }) {
               </ul>
               <form action={createCheckoutSession} className="mt-auto">
                 <input type="hidden" name="slug" value={product.slug} />
-                <Button type="submit" size="lg" className="w-full">
+                <Button type="submit" size="xl" className="w-full">
                   Buy now
                 </Button>
               </form>

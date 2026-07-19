@@ -40,18 +40,21 @@ export function CurriculumAccordion() {
         <div className="text-center">
           <h2 className="text-3xl text-ink-900 sm:text-4xl">4 Chapters &middot; 18 Lessons</h2>
           <p className="mt-3 text-ink-600">
-            A complete, structured path through Section II &mdash; from the
-            basics to the exact strategy for a 70+ essay.
+            A complete, structured path through Section II - from the
+            basics to the exact strategy for a 70+ essay, plus 2 live
+            workshops to practise what you&apos;ve learned.
           </p>
         </div>
 
         <Accordion className="mt-10 rounded-xl border border-line bg-surface px-6" multiple>
           {CHAPTERS.map((chapter) => (
             <AccordionItem key={chapter.title} value={chapter.title}>
-              <AccordionTrigger className="text-base text-ink-900">
-                {chapter.title}
-                <span className="ml-2 text-sm font-normal text-ink-600">
-                  {chapter.lessons.length} lessons
+              <AccordionTrigger className="items-center text-base text-ink-900">
+                <span className="flex w-full items-center justify-between pr-2">
+                  <span>{chapter.title}</span>
+                  <span className="text-sm font-normal text-ink-600">
+                    {chapter.lessons.length} lessons
+                  </span>
                 </span>
               </AccordionTrigger>
               <AccordionContent>

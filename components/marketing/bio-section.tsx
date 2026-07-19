@@ -22,13 +22,13 @@ export function BioSection() {
           <p>
             Hi, I&apos;m Adam 👋. I&apos;m a doctor, a GAMSAT mentor, and the
             founder of The GAMSAT Guide. Over the past few years I&apos;ve
-            helped countless students through the GAMSAT &mdash; with a
+            helped countless students through the GAMSAT - with a
             particular focus on the section most people ignore: Section 2.
           </p>
           <p>
             Here&apos;s the honest version of my story. When I sat the
             GAMSAT, the essays were the part I was most nervous about. They
-            ended up being my strongest section &mdash; not because I&apos;m
+            ended up being my strongest section - not because I&apos;m
             a naturally gifted writer, but because I stopped improvising and
             built a clear, repeatable system. And it&apos;s what got me into
             medicine.
@@ -38,14 +38,14 @@ export function BioSection() {
             downloads and more than 100,000 views on YouTube, teaching the
             exact frameworks I used myself. Before medicine I studied
             Biomedical Science, so I&apos;ve been on every side of this exam
-            &mdash; sitting it, teaching it, and living the career it leads
+            - sitting it, teaching it, and living the career it leads
             to.
           </p>
           <p>
             I won&apos;t give you vague advice like &ldquo;just write more
             essays&rdquo;. I&apos;ll teach you the actual structure, how to
             nail your contention, and the habits that genuinely move your
-            score &mdash; through the course and hands-on live workshops.
+            score - through the course and hands-on live workshops.
           </p>
           <p className="font-medium text-ink-900">
             Because a little improvement in Section 2 goes a long way. Let

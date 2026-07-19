@@ -1,5 +1,11 @@
 import { Card } from "@/components/ui/card";
-import { WalletIcon, ListChecksIcon, UsersIcon, FileCheckIcon } from "lucide-react";
+import {
+  WalletIcon,
+  ListChecksIcon,
+  UsersIcon,
+  FileCheckIcon,
+  PresentationIcon,
+} from "lucide-react";
 
 const VALUE_PROPS = [
   {
@@ -11,6 +17,11 @@ const VALUE_PROPS = [
     icon: ListChecksIcon,
     title: "Structured curriculum",
     description: "4 chapters, 18 lessons, built around a repeatable essay-writing system for Section II.",
+  },
+  {
+    icon: PresentationIcon,
+    title: "Live workshops",
+    description: "2 hands-on live workshops to practise the system in real time, not just watch it.",
   },
   {
     icon: UsersIcon,
@@ -30,7 +41,7 @@ export function ValueProps() {
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl text-ink-900 sm:text-4xl">Everything you need for Section II</h2>
       </div>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {VALUE_PROPS.map(({ icon: Icon, title, description }) => (
           <Card key={title} className="flex flex-col gap-3 p-6 shadow-sm">
             <div className="flex size-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
