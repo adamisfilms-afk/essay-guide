@@ -36,9 +36,11 @@ const CHAPTERS = [
 export function CurriculumAccordion() {
   return (
     <section id="curriculum" className="bg-surface-2">
-      <div className="mx-auto max-w-[720px] px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-[720px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
         <div className="text-center">
-          <h2 className="text-3xl text-ink-900 sm:text-4xl">4 Chapters &middot; 18 Lessons</h2>
+          <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">
+            4 Chapters &middot; 18 Lessons &middot; 2 Live Workshops
+          </h2>
           <p className="mt-3 text-ink-600">
             A complete, structured path through Section II - from the
             basics to the exact strategy for a 70+ essay, plus 2 live

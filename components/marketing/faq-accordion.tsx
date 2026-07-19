@@ -35,9 +35,9 @@ const FAQS = [
 
 export function FaqAccordion() {
   return (
-    <section id="faq" className="mx-auto max-w-[720px] px-4 py-16 sm:px-6 sm:py-24">
+    <section id="faq" className="mx-auto max-w-[720px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 sm:pb-24">
       <div className="text-center">
-        <h2 className="text-3xl text-ink-900 sm:text-4xl">Frequently asked questions</h2>
+        <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Frequently asked questions</h2>
       </div>
 
       <Accordion className="mt-10 rounded-xl border border-line bg-surface px-6">

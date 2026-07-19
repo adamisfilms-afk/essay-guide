@@ -23,28 +23,33 @@ type Product = {
 };
 
 export function PricingSection({ products }: { products: Product[] }) {
+  const course = products.find((p) => p.slug === "course");
+  const rest = products.filter((p) => p.slug !== "course");
+  const ordered = course ? [course, ...rest] : products;
+
   return (
-    <section className="mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-24">
+    <section className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl text-ink-900 sm:text-4xl">Pricing</h2>
+        <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Pricing</h2>
         <p className="mt-3 text-ink-600">
-          Secure checkout via Stripe. Any purchase grants full access to the
-          LMS and community.
+          Any purchase grants full access to the LMS and community.
         </p>
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => {
+        {ordered.map((product) => {
           const isCourse = product.slug === "course";
           return (
             <Card
               key={product.slug}
               className={`flex flex-col gap-4 p-6 shadow-sm ${
-                isCourse ? "border-brand-500 bg-brand-50 ring-2 ring-brand-500" : ""
+                isCourse
+                  ? "sm:col-span-2 lg:col-span-2 border-orange bg-orange-50 ring-2 ring-orange"
+                  : ""
               }`}
             >
               {isCourse && (
-                <span className="w-fit rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-medium text-white">
+                <span className="w-fit rounded-full bg-orange px-2.5 py-0.5 text-xs font-medium text-white">
                   Most popular
                 </span>
               )}

@@ -1,27 +1,52 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { StarRating } from "@/components/marketing/star-rating";
 
 export function Hero() {
   return (
     <section className="bg-brand-50">
-      <div className="mx-auto grid max-w-[1120px] gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col items-start gap-6">
           <h1 className="max-w-2xl text-4xl text-ink-900 sm:text-5xl">
-            Master the Essay and Score 70+ in Section II.
+            <span className="relative inline-block">
+              Master Section II
+              <svg
+                className="absolute -bottom-1 left-0 h-3 w-full sm:-bottom-2 sm:h-4"
+                viewBox="0 0 200 16"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 8 Q 12 1, 22 8 T 42 8 T 62 8 T 82 8 T 102 8 T 122 8 T 142 8 T 162 8 T 182 8 T 198 8"
+                  stroke="var(--color-orange)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>{" "}
+            and Score 70+ in the GAMSAT.
           </h1>
           <p className="max-w-xl text-lg text-ink-600">
             A structured GAMSAT Section II course built around a repeatable
             essay system - plus essay feedback, mock exams, and a
             community of students working toward the same score.
           </p>
+          <div className="flex items-center gap-2">
+            <StarRating />
+            <span className="text-sm font-medium text-ink-700">
+              Over 100 5-star reviews
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-4">
             <Button
               size="xl"
               nativeButton={false}
               render={
                 <Link href="/checkout">
-                  Enrol Now <span aria-hidden="true">&rarr;</span>
+                  Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
                 </Link>
               }
             />
