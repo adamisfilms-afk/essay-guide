@@ -47,17 +47,25 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-2">
           {session ? (
-            <>
+            <div className="hidden items-center gap-2 lg:flex">
+              {session.role === "admin" && (
+                <Button variant="ghost" nativeButton={false} render={<Link href="/admin">Admin</Link>} />
+              )}
               <Button variant="outline" nativeButton={false} render={<Link href="/dashboard">Dashboard</Link>} />
               <form action={signOut}>
                 <Button variant="ghost" type="submit">
                   Sign out
                 </Button>
               </form>
-            </>
+            </div>
           ) : (
             <>
-              <Button variant="ghost" nativeButton={false} render={<Link href="/login">Sign in</Link>} />
+              <Button
+                variant="ghost"
+                className="hidden lg:inline-flex"
+                nativeButton={false}
+                render={<Link href="/login">Sign in</Link>}
+              />
               <Button
                 size="lg"
                 className="shrink-0"
@@ -71,7 +79,7 @@ export async function SiteHeader() {
               />
             </>
           )}
-          <MobileNav links={NAV_LINKS} />
+          <MobileNav links={NAV_LINKS} session={session} signOutAction={signOut} />
         </div>
       </div>
     </header>
