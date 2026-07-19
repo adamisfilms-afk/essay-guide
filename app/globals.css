@@ -40,14 +40,14 @@
   --color-promo-text: #EF2F3D;
   --color-star: #F5B301;
 
-  /* Radius — matches theessayguide.com live site */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-2xl: 28px;
-  --radius-3xl: 28px;
-  --radius-4xl: 28px;
+  /* Radius — rounded rectangles (not pills), per reference screenshots */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 18px;
+  --radius-3xl: 18px;
+  --radius-4xl: 18px;
   --radius-full: 9999px;
 
   /* Shadows */
