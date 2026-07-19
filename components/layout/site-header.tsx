@@ -50,6 +50,7 @@ export async function SiteHeader() {
                 <Button variant="ghost" nativeButton={false} render={<Link href="/admin">Admin</Link>} />
               )}
               <Button variant="outline" nativeButton={false} render={<Link href="/dashboard">Dashboard</Link>} />
+              <Button variant="ghost" nativeButton={false} render={<Link href="/settings">Settings</Link>} />
               <form action={signOut}>
                 <Button variant="ghost" type="submit">
                   Sign out

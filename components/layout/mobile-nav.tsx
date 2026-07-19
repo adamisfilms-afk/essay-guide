@@ -66,6 +66,12 @@ export function MobileNav({
               >
                 Dashboard
               </Link>
+              <Link
+                href="/settings"
+                className="rounded-md px-2 py-2.5 text-base text-ink-800 transition-colors hover:bg-brand-50 hover:text-brand-700"
+              >
+                Settings
+              </Link>
               {signOutAction && (
                 <form action={signOutAction}>
                   <button
