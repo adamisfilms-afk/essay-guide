@@ -25,7 +25,7 @@ export function TiptapEditor({
     editorProps: {
       attributes: {
         class:
-          "prose prose-sm max-w-none min-h-[240px] rounded-md border border-line bg-surface px-3 py-2 focus:outline-none",
+          "lesson-content min-h-[240px] rounded-md border border-line bg-surface px-3 py-2 focus:outline-none",
       },
     },
   });
@@ -58,10 +58,22 @@ export function TiptapEditor({
           Italic
         </ToolbarButton>
         <ToolbarButton
+          active={editor.isActive("heading", { level: 1 })}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+        >
+          H1
+        </ToolbarButton>
+        <ToolbarButton
           active={editor.isActive("heading", { level: 2 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
         >
           H2
+        </ToolbarButton>
+        <ToolbarButton
+          active={editor.isActive("heading", { level: 3 })}
+          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+        >
+          H3
         </ToolbarButton>
         <ToolbarButton
           active={editor.isActive("bulletList")}

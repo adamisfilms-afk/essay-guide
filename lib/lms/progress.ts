@@ -6,6 +6,7 @@ export type CourseOutline = {
     id: string;
     title: string;
     position: number;
+    completed: boolean;
     pages: { id: string; title: string; position: number; completed: boolean }[];
   }[];
 };
@@ -22,19 +23,24 @@ export async function getCourseOutline(userId: string): Promise<CourseOutline> {
   const completedPageIds = new Set((progress ?? []).map((p) => p.page_id));
 
   return {
-    chapters: (chapters ?? []).map((chapter) => ({
-      id: chapter.id,
-      title: chapter.title,
-      position: chapter.position,
-      pages: (pages ?? [])
+    chapters: (chapters ?? []).map((chapter) => {
+      const chapterPages = (pages ?? [])
         .filter((page) => page.chapter_id === chapter.id)
         .map((page) => ({
           id: page.id,
           title: page.title,
           position: page.position,
           completed: completedPageIds.has(page.id),
-        })),
-    })),
+        }));
+
+      return {
+        id: chapter.id,
+        title: chapter.title,
+        position: chapter.position,
+        completed: chapterPages.length > 0 && chapterPages.every((p) => p.completed),
+        pages: chapterPages,
+      };
+    }),
   };
 }
 

@@ -12,9 +12,6 @@ export function LessonContent({ content }: { content: JSONContent }) {
   const html = generateHTML(content, [StarterKit, Image]);
 
   return (
-    <div
-      className="prose prose-sm max-w-none"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="lesson-content" dangerouslySetInnerHTML={{ __html: html }} />
   );
 }
