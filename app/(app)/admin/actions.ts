@@ -154,3 +154,85 @@ export async function uploadLessonImageAction(
   }
   return uploadLessonImage(file);
 }
+
+function slugify(title: string) {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export async function createForumCategory(formData: FormData) {
+  await requireAdmin();
+  const name = String(formData.get("name") ?? "").trim();
+  if (!name) return;
+
+  const db = createAdminClient();
+  const { data: existing } = await db
+    .from("forum_categories")
+    .select("position")
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const baseSlug = slugify(name) || "category";
+  let slug = baseSlug;
+  let suffix = 1;
+  while (true) {
+    const { data: clash } = await db
+      .from("forum_categories")
+      .select("id")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (!clash) break;
+    suffix += 1;
+    slug = `${baseSlug}-${suffix}`;
+  }
+
+  await db
+    .from("forum_categories")
+    .insert({ name, slug, position: (existing?.position ?? -1) + 1 });
+  revalidatePath("/admin/forum");
+  revalidatePath("/community");
+}
+
+export async function renameForumCategory(categoryId: string, formData: FormData) {
+  await requireAdmin();
+  const name = String(formData.get("name") ?? "").trim();
+  if (!name) return;
+
+  const db = createAdminClient();
+  await db.from("forum_categories").update({ name }).eq("id", categoryId);
+  revalidatePath("/admin/forum");
+  revalidatePath("/community");
+}
+
+export async function deleteForumCategory(categoryId: string) {
+  await requireAdmin();
+  const db = createAdminClient();
+  await db.from("forum_categories").delete().eq("id", categoryId);
+  revalidatePath("/admin/forum");
+  revalidatePath("/community");
+}
+
+export async function reorderForumCategory(categoryId: string, direction: "up" | "down") {
+  await requireAdmin();
+  const db = createAdminClient();
+  const { data: categories } = await db
+    .from("forum_categories")
+    .select("id, position")
+    .order("position", { ascending: true });
+  if (!categories) return;
+
+  const index = categories.findIndex((c) => c.id === categoryId);
+  const swapIndex = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || swapIndex < 0 || swapIndex >= categories.length) return;
+
+  const a = categories[index];
+  const b = categories[swapIndex];
+  await db.from("forum_categories").update({ position: b.position }).eq("id", a.id);
+  await db.from("forum_categories").update({ position: a.position }).eq("id", b.id);
+  revalidatePath("/admin/forum");
+  revalidatePath("/community");
+}

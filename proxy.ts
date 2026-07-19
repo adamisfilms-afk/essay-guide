@@ -12,5 +12,12 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/feedback/:path*", "/admin/:path*", "/course/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/feedback/:path*",
+    "/admin/:path*",
+    "/course/:path*",
+    "/community/:path*",
+    "/settings/:path*",
+  ],
 };
