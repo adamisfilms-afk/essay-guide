@@ -86,9 +86,17 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     user = newUser;
   }
 
-  await db
+  // Don't clobber an existing entitlement's source (e.g. a migrated
+  // student's first purchase shouldn't erase their 'migration' provenance).
+  const { data: existingEntitlement } = await db
     .from("entitlements")
-    .upsert({ user_id: user.id, source: "purchase" }, { onConflict: "user_id" });
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!existingEntitlement) {
+    await db.from("entitlements").insert({ user_id: user.id, source: "purchase" });
+  }
 
   const { data: order } = await db
     .from("orders")
