@@ -32,7 +32,7 @@ export function PricingSection({ products }: { products: Product[] }) {
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Enrol Now</h2>
         <p className="mt-3 text-ink-600">
-          Any purchase grants full access to the LMS and community.
+          Any purchase grants full access to the LMS.
         </p>
       </div>
 
@@ -55,7 +55,17 @@ export function PricingSection({ products }: { products: Product[] }) {
               )}
               <div className="flex flex-col gap-1">
                 <h3 className="text-xl text-ink-900">{formatName(product.name)}</h3>
-                <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
+                {isCourse ? (
+                  <>
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
+                      <p className="text-lg text-ink-400 line-through">{formatAud(9900)}</p>
+                    </div>
+                    <p className="text-xs text-ink-400">On sale until 1 August 2026</p>
+                  </>
+                ) : (
+                  <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
+                )}
               </div>
               <ul className="flex flex-col gap-2 text-sm text-ink-600">
                 {isCourse && (
@@ -74,13 +84,9 @@ export function PricingSection({ products }: { products: Product[] }) {
                 {product.grants_mock_exam && (
                   <li className="flex items-center gap-2">
                     <CheckIcon className="size-4 shrink-0 text-brand-700" />
-                    Simulated mock exam entry
+                    Includes 2 essays with feedback
                   </li>
                 )}
-                <li className="flex items-center gap-2">
-                  <CheckIcon className="size-4 shrink-0 text-brand-700" />
-                  Community access
-                </li>
               </ul>
               <form action={createCheckoutSession} className="mt-auto">
                 <input type="hidden" name="slug" value={product.slug} />

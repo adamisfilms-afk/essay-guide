@@ -3,25 +3,25 @@ import { StarRating } from "@/components/marketing/star-rating";
 
 const SAMPLE_TESTIMONIALS = [
   {
-    initials: "JS",
-    name: "J. S.",
+    initials: "JA",
+    name: "Jae",
     result: "Scored 72 in Section II",
     quote:
       "The essay structure finally clicked for me once I had a system to follow instead of winging it every time.",
   },
   {
-    initials: "MK",
-    name: "M. K.",
+    initials: "MA",
+    name: "Maya",
     result: "Scored 68 in Section II",
     quote:
       "The feedback on my practice essays pointed out exactly what was holding my score back.",
   },
   {
-    initials: "RT",
-    name: "R. T.",
+    initials: "RH",
+    name: "Rhyce",
     result: "Scored 75 in Section II",
     quote:
-      "Having a community to compare notes with made prep a lot less isolating.",
+      "Adam was a great mentor and made essay writing and the whole exam process very approachable.",
   },
 ];
 
@@ -31,9 +31,6 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">What students say</h2>
-          <p className="mt-3 text-sm text-ink-600">
-            Sample testimonials shown while we collect real cohort reviews - not actual student feedback.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-3">

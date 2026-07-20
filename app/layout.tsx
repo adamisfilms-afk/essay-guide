@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://essay-guide-swart.vercel.app"),
   title: "The Essay Guide — Master the Essay and Score 70+ in Section II",
   description:
-    "The GAMSAT Section II essay-writing course: structured curriculum, essay feedback, mock exams, and a community of aspiring medical students.",
+    "The GAMSAT Section II essay-writing course: structured curriculum, essay feedback, and mock exams.",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Essay Guide — Master the Essay and Score 70+ in Section II",
     description:
-      "The GAMSAT Section II essay-writing course: structured curriculum, essay feedback, mock exams, and a community of aspiring medical students.",
+      "The GAMSAT Section II essay-writing course: structured curriculum, essay feedback, and mock exams.",
     images: ["/course-book-hero.png"],
   },
 };

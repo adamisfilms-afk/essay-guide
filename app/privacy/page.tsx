@@ -17,9 +17,8 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl text-ink-900">How we use it</h2>
         <p>
-          Your email is used to send you a one-time login code, purchase
-          confirmations, and (if you haven&apos;t opted out) community
-          notifications. Essay uploads are used only to provide the feedback
+          Your email is used to send you a one-time login code and purchase
+          confirmations. Essay uploads are used only to provide the feedback
           you requested.
         </p>
 

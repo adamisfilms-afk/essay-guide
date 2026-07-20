@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Chapters" },
-  { href: "/admin/forum", label: "Forum" },
   { href: "/admin/students", label: "Students" },
 ];
 

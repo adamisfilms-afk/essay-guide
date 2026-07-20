@@ -57,17 +57,6 @@ export default async function DashboardPage() {
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="flex flex-col gap-2 p-6 shadow-sm">
-          <h2 className="text-lg text-ink-900">Community</h2>
-          <p className="text-sm text-ink-600">Ask questions and connect with other students.</p>
-          <Button
-            variant="outline"
-            className="self-start"
-            nativeButton={false}
-            render={<Link href="/community">Visit community</Link>}
-          />
-        </Card>
-
         {remainingCredits > 0 && (
           <Card className="flex flex-col gap-2 p-6 shadow-sm">
             <h2 className="text-lg text-ink-900">Essay feedback</h2>

@@ -2,7 +2,6 @@ import { Card } from "@/components/ui/card";
 import {
   WalletIcon,
   ListChecksIcon,
-  UsersIcon,
   FileCheckIcon,
   PresentationIcon,
   GraduationCapIcon,
@@ -23,11 +22,6 @@ const VALUE_PROPS = [
     icon: PresentationIcon,
     title: "Live workshops",
     description: "2 hands-on live workshops to practise the system in real time, not just watch it.",
-  },
-  {
-    icon: UsersIcon,
-    title: "Community",
-    description: "A forum to ask questions, share drafts, and see how other students are approaching the exam.",
   },
   {
     icon: FileCheckIcon,

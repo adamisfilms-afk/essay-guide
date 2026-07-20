@@ -9,9 +9,9 @@ export default function TermsPage() {
       <div className="flex flex-col gap-4">
         <h2 className="text-xl text-ink-900">Access</h2>
         <p>
-          Purchasing any product grants access to the course, community, and
-          any add-ons included with that purchase (essay feedback credits,
-          mock exam entries). Access is tied to your account and isn&apos;t
+          Purchasing any product grants access to the course and any add-ons
+          included with that purchase (essay feedback credits, mock exam
+          entries). Access is tied to your account and isn&apos;t
           transferable to another person.
         </p>
 
@@ -34,13 +34,6 @@ export default function TermsPage() {
           Please don&apos;t share your account, or redistribute course
           content, without our permission. We may suspend or revoke access
           for accounts found to be in breach of these terms.
-        </p>
-
-        <h2 className="text-xl text-ink-900">Community</h2>
-        <p>
-          Community posts should stay respectful and on-topic. We may
-          moderate or remove content, and may restrict access to the
-          community for repeated misuse.
         </p>
 
         <h2 className="text-xl text-ink-900">Contact</h2>

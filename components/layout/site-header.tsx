@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/community", label: "Community" },
 ];
 
 export async function SiteHeader() {

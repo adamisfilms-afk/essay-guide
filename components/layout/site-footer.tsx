@@ -3,7 +3,6 @@ import Image from "next/image";
 
 const FOOTER_LINKS = [
   { href: "/#curriculum", label: "Course" },
-  { href: "/community", label: "Community" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms" },
 ];

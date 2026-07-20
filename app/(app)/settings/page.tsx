@@ -3,11 +3,6 @@ import { Card } from "@/components/ui/card";
 
 const SETTINGS_LINKS = [
   { href: "/settings/account", label: "Account", description: "Update your display name." },
-  {
-    href: "/settings/notifications",
-    label: "Notifications",
-    description: "Choose which community emails you receive.",
-  },
 ];
 
 export default function SettingsPage() {

@@ -14,7 +14,7 @@ const FAQS = [
   {
     question: "How long do I have access?",
     answer:
-      "Access to whatever you purchase doesn't expire - once you're enrolled, the course and community are yours to revisit as often as you like.",
+      "Access to whatever you purchase doesn't expire - once you're enrolled, the course is yours to revisit as often as you like.",
   },
   {
     question: "Is this only for Section II?",

@@ -32,8 +32,8 @@ export function Hero() {
           </h1>
           <p className="max-w-xl text-lg text-ink-600">
             A structured GAMSAT Section II course built around a repeatable
-            essay system - plus essay feedback, mock exams, and a
-            community of students working toward the same score.
+            essay system - plus essay feedback and mock exams to get you
+            ready for the real thing.
           </p>
           <div className="flex items-center gap-2">
             <StarRating />
@@ -57,7 +57,12 @@ export function Hero() {
               nativeButton={false}
               render={<Link href="#watch-intro">See what&apos;s inside</Link>}
             />
-            <span className="text-sm text-ink-600">From $99</span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="text-sm text-ink-600">From</span>
+            <span className="text-lg font-semibold text-brand-700">$79</span>
+            <span className="text-sm text-ink-400 line-through">$99</span>
+            <span className="text-xs text-ink-400">On sale until 1 August 2026</span>
           </div>
         </div>
 
