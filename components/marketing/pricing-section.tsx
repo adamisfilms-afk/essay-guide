@@ -49,7 +49,7 @@ export function PricingSection({ products }: { products: Product[] }) {
               }`}
             >
               {isCourse && (
-                <span className="w-fit rounded-full bg-orange px-2.5 py-0.5 text-xs font-medium text-white">
+                <span className="w-fit rounded-full bg-orange px-2.5 py-0.5 text-xs font-medium text-ink-900">
                   Most popular
                 </span>
               )}

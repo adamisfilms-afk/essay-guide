@@ -9,7 +9,10 @@ export function FinalCta() {
         <h2 className="max-w-xl text-3xl text-white sm:text-4xl">
           Ready to score 70+ in Section II?
         </h2>
-        <p className="text-brand-100">Full course access from $99.</p>
+        <p className="text-brand-100">
+          Full course access from <span className="font-semibold text-white">$79</span>{" "}
+          <span className="line-through opacity-70">$99</span>
+        </p>
         <Button
           size="xl"
           className="bg-white text-brand-900 hover:bg-white/90"
