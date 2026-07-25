@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe/client";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendPurchaseConfirmationEmail } from "@/lib/email/resend";
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -38,13 +39,15 @@ export async function POST(request: Request) {
   }
 
   if (event.type === "checkout.session.completed") {
-    await handleCheckoutCompleted(event.data.object as Stripe.Checkout.Session);
+    const protocol = request.headers.get("x-forwarded-proto") ?? "https";
+    const baseUrl = `${protocol}://${request.headers.get("host")}`;
+    await handleCheckoutCompleted(event.data.object as Stripe.Checkout.Session, baseUrl);
   }
 
   return NextResponse.json({ received: true });
 }
 
-async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
+async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl: string) {
   const db = createAdminClient();
   const email = session.customer_details?.email?.trim().toLowerCase();
   const productSlug = session.metadata?.product_slug;
@@ -56,7 +59,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
 
   const { data: product } = await db
     .from("products")
-    .select("id, slug, feedback_credits, grants_mock_exam")
+    .select("id, slug, name, feedback_credits, grants_mock_exam")
     .eq("slug", productSlug)
     .maybeSingle();
 
@@ -123,4 +126,11 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
 
   // grants_mock_exam is tracked via the entitlements/orders trail for now —
   // no dedicated mock-exam surface exists yet (that's a later milestone).
+
+  await sendPurchaseConfirmationEmail(email, {
+    productName: product.name,
+    feedbackCredits: product.feedback_credits,
+    grantsMockExam: product.grants_mock_exam,
+    loginUrl: `${baseUrl}/login`,
+  });
 }
