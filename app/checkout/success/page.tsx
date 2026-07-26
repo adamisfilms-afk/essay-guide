@@ -58,7 +58,7 @@ export default async function CheckoutSuccessPage({
         />
       </Card>
 
-      {order?.products?.feedback_credits && order.products.feedback_credits > 0 && session && (
+      {(order?.products?.feedback_credits ?? 0) > 0 && session && (
         <Card className="flex flex-col gap-3 p-6 shadow-sm">
           <h2 className="text-lg text-ink-900">Upload your essay</h2>
           <p className="text-sm text-ink-600">

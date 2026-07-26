@@ -30,6 +30,7 @@ export async function createCheckoutSession(formData: FormData) {
     success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: baseUrl,
     metadata: { product_slug: product.slug },
+    allow_promotion_codes: true,
   });
 
   if (!session.url) {

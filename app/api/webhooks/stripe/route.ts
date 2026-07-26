@@ -39,8 +39,10 @@ export async function POST(request: Request) {
   }
 
   if (event.type === "checkout.session.completed") {
-    const protocol = request.headers.get("x-forwarded-proto") ?? "https";
-    const baseUrl = `${protocol}://${request.headers.get("host")}`;
+    // Not derived from request headers — Stripe calls whatever URL the
+    // webhook endpoint is registered with, which may not be the domain
+    // customers actually see (e.g. the Vercel deployment alias).
+    const baseUrl = process.env.SITE_URL ?? "https://theessayguide.com";
     await handleCheckoutCompleted(event.data.object as Stripe.Checkout.Session, baseUrl);
   }
 

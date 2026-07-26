@@ -34,6 +34,13 @@ export async function sendLoginCodeEmail(email: string, code: string) {
 
 const SUBMIT_ESSAY_EMAIL = "hello@theessayguide.com";
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export async function sendPurchaseConfirmationEmail(
   email: string,
   options: {
@@ -68,6 +75,74 @@ export async function sendPurchaseConfirmationEmail(
 
   const text = lines.join("\n");
 
+  const safeProductName = escapeHtml(productName);
+  const safeEmail = escapeHtml(email);
+  const safeLoginUrl = escapeHtml(loginUrl);
+
+  const feedbackBlock = includesFeedback
+    ? `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0 0; background-color: #F1F7F6; border-radius: 10px;">
+        <tr>
+          <td style="padding: 20px 24px;">
+            <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #12151A;">
+              ${escapeHtml(feedbackLine)}
+            </p>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #36394D;">
+              To get your feedback, email your essay (PDF or DOCX) to
+              <a href="mailto:${SUBMIT_ESSAY_EMAIL}" style="color: #547B77; font-weight: 600;">${SUBMIT_ESSAY_EMAIL}</a>
+              and we'll get back to you.
+            </p>
+          </td>
+        </tr>
+      </table>`
+    : "";
+
+  const html = `
+<!DOCTYPE html>
+<html>
+  <body style="margin: 0; padding: 0; background-color: #F8F6F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #F8F6F6; padding: 32px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 480px; background-color: #FFFFFF; border-radius: 14px; overflow: hidden;">
+            <tr>
+              <td style="padding: 32px 32px 8px;">
+                <p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #547B77; text-transform: uppercase;">
+                  The Essay Guide
+                </p>
+                <h1 style="margin: 0 0 16px; font-size: 22px; line-height: 1.3; color: #12151A;">
+                  Thanks for your purchase — ${safeProductName}!
+                </h1>
+                <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #36394D;">
+                  You now have access to The Essay Guide. Sign in anytime using this email address
+                  (<strong>${safeEmail}</strong>) — we'll send you a one-time login code, no password needed.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="border-radius: 8px; background-color: #83B3AE;">
+                      <a href="${safeLoginUrl}" style="display: inline-block; padding: 12px 24px; font-size: 15px; font-weight: 600; color: #000000; text-decoration: none;">
+                        Sign in &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+                ${feedbackBlock}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 24px 32px 32px;">
+                <p style="margin: 0; font-size: 13px; color: #6B6F7A;">
+                  The Essay Guide &middot; theessayguide.com
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
   if (!resend) {
     console.error(
       `[email] RESEND_API_KEY not set — would have sent purchase confirmation to ${email}`
@@ -80,6 +155,7 @@ export async function sendPurchaseConfirmationEmail(
     to: email,
     subject: `Your purchase is confirmed — ${productName}`,
     text,
+    html,
   });
 
   if (error) {
