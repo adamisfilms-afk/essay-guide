@@ -31,6 +31,10 @@ export async function createCheckoutSession(formData: FormData) {
     cancel_url: baseUrl,
     metadata: { product_slug: product.slug },
     allow_promotion_codes: true,
+    payment_intent_data: {
+      description: `The Essay Guide — ${product.name}`,
+      metadata: { product_slug: product.slug },
+    },
   });
 
   if (!session.url) {
