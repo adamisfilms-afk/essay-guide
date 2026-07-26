@@ -25,7 +25,7 @@ async function getClientIp() {
 
 export type RequestCodeResult = {
   message: string;
-  status: "sent" | "invalid" | "rate_limited";
+  status: "sent" | "invalid" | "rate_limited" | "not_found";
 };
 
 export async function requestCode(
@@ -33,8 +33,6 @@ export async function requestCode(
   formData: FormData
 ): Promise<RequestCodeResult> {
   const email = normalizeEmail(String(formData.get("email") ?? ""));
-  const NEUTRAL_MESSAGE =
-    "If that email has access to The Essay Guide, we've sent a login code.";
 
   if (!email || !email.includes("@")) {
     return { message: "Enter a valid email address.", status: "invalid" };
@@ -56,9 +54,11 @@ export async function requestCode(
     .eq("email", email)
     .maybeSingle();
 
-  // Neutral response either way — no user-enumeration leak.
   if (!user) {
-    return { message: NEUTRAL_MESSAGE, status: "sent" };
+    return {
+      message: "We couldn't find an account for that email. Purchase a product to get access.",
+      status: "not_found",
+    };
   }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -72,7 +72,7 @@ export async function requestCode(
 
   await sendLoginCodeEmail(email, code);
 
-  return { message: NEUTRAL_MESSAGE, status: "sent" };
+  return { message: "We've sent a login code to your email.", status: "sent" };
 }
 
 export type VerifyCodeResult = { error: string | null };
