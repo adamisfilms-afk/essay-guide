@@ -47,7 +47,7 @@ export async function sendPurchaseConfirmationEmail(
     productName: string;
     feedbackCredits: number;
     grantsMockExam: boolean;
-    loginUrl: string;
+    loginUrl: string | null;
   }
 ) {
   const resend = getClient();
@@ -59,17 +59,20 @@ export async function sendPurchaseConfirmationEmail(
     ? "Your purchase includes 2 essays with feedback."
     : `Your purchase includes ${feedbackCredits} essay feedback credit${feedbackCredits > 1 ? "s" : ""}.`;
 
-  const lines = [
-    `Thanks for your purchase — ${productName}!`,
-    "",
-    `You now have access to The Essay Guide. Sign in anytime at ${loginUrl} using this email address (${email}) — we'll send you a one-time login code, no password needed.`,
-  ];
+  const lines = [`Thanks for your purchase — ${productName}!`];
+
+  if (loginUrl) {
+    lines.push(
+      "",
+      `You now have access to The Essay Guide. Sign in anytime at ${loginUrl} using this email address (${email}) — we'll send you a one-time login code, no password needed.`
+    );
+  }
 
   if (includesFeedback) {
     lines.push(
       "",
       feedbackLine,
-      `To get your feedback, email your essay (PDF or DOCX) to ${SUBMIT_ESSAY_EMAIL} and we'll get back to you.`
+      `To submit your essay, just reply to this email (or send a new one to ${SUBMIT_ESSAY_EMAIL}) with your essay attached as a PDF or DOCX, and we'll get back to you.`
     );
   }
 
@@ -77,20 +80,36 @@ export async function sendPurchaseConfirmationEmail(
 
   const safeProductName = escapeHtml(productName);
   const safeEmail = escapeHtml(email);
-  const safeLoginUrl = escapeHtml(loginUrl);
+
+  const loginBlock = loginUrl
+    ? `
+                <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #36394D;">
+                  You now have access to The Essay Guide. Sign in anytime using this email address
+                  (<strong>${safeEmail}</strong>) — we'll send you a one-time login code, no password needed.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="border-radius: 8px; background-color: #83B3AE;">
+                      <a href="${escapeHtml(loginUrl)}" style="display: inline-block; padding: 12px 24px; font-size: 15px; font-weight: 600; color: #000000; text-decoration: none;">
+                        Sign in &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                </table>`
+    : "";
 
   const feedbackBlock = includesFeedback
     ? `
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0 0; background-color: #F1F7F6; border-radius: 10px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: ${loginUrl ? "24px" : "0"} 0 0; background-color: #F1F7F6; border-radius: 10px;">
         <tr>
           <td style="padding: 20px 24px;">
             <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #12151A;">
               ${escapeHtml(feedbackLine)}
             </p>
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #36394D;">
-              To get your feedback, email your essay (PDF or DOCX) to
-              <a href="mailto:${SUBMIT_ESSAY_EMAIL}" style="color: #547B77; font-weight: 600;">${SUBMIT_ESSAY_EMAIL}</a>
-              and we'll get back to you.
+              To submit your essay, just reply to this email (or send a new one to
+              <a href="mailto:${SUBMIT_ESSAY_EMAIL}" style="color: #547B77; font-weight: 600;">${SUBMIT_ESSAY_EMAIL}</a>)
+              with your essay attached as a PDF or DOCX, and we'll get back to you.
             </p>
           </td>
         </tr>
@@ -113,19 +132,7 @@ export async function sendPurchaseConfirmationEmail(
                 <h1 style="margin: 0 0 16px; font-size: 22px; line-height: 1.3; color: #12151A;">
                   Thanks for your purchase — ${safeProductName}!
                 </h1>
-                <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #36394D;">
-                  You now have access to The Essay Guide. Sign in anytime using this email address
-                  (<strong>${safeEmail}</strong>) — we'll send you a one-time login code, no password needed.
-                </p>
-                <table role="presentation" cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="border-radius: 8px; background-color: #83B3AE;">
-                      <a href="${safeLoginUrl}" style="display: inline-block; padding: 12px 24px; font-size: 15px; font-weight: 600; color: #000000; text-decoration: none;">
-                        Sign in &rarr;
-                      </a>
-                    </td>
-                  </tr>
-                </table>
+                ${loginBlock}
                 ${feedbackBlock}
               </td>
             </tr>

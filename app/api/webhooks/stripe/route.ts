@@ -70,14 +70,19 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     return;
   }
 
-  // Any purchase grants full access — create the user if they don't exist.
+  // Only the course itself grants LMS access. Feedback-only/mock-exam
+  // purchases are fulfilled entirely by email (reply-to-submit), so they
+  // don't need a login account — only create one if the product warrants
+  // it, or if the buyer already has an account for another reason.
+  const grantsLmsAccess = product.slug === "course";
+
   let { data: user } = await db
     .from("users")
     .select("id")
     .eq("email", email)
     .maybeSingle();
 
-  if (!user) {
+  if (!user && grantsLmsAccess) {
     const { data: newUser, error: userError } = await db
       .from("users")
       .insert({ email, role: "student" })
@@ -91,22 +96,24 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     user = newUser;
   }
 
-  // Don't clobber an existing entitlement's source (e.g. a migrated
-  // student's first purchase shouldn't erase their 'migration' provenance).
-  const { data: existingEntitlement } = await db
-    .from("entitlements")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  if (user && grantsLmsAccess) {
+    // Don't clobber an existing entitlement's source (e.g. a migrated
+    // student's first purchase shouldn't erase their 'migration' provenance).
+    const { data: existingEntitlement } = await db
+      .from("entitlements")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
-  if (!existingEntitlement) {
-    await db.from("entitlements").insert({ user_id: user.id, source: "purchase" });
+    if (!existingEntitlement) {
+      await db.from("entitlements").insert({ user_id: user.id, source: "purchase" });
+    }
   }
 
   const { data: order } = await db
     .from("orders")
     .insert({
-      user_id: user.id,
+      user_id: user?.id ?? null,
       email,
       product_id: product.id,
       stripe_checkout_session_id: session.id,
@@ -118,7 +125,10 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     .select("id")
     .single();
 
-  if (product.feedback_credits > 0) {
+  // Only tracked if the buyer has an account to view it against — new
+  // feedback-only buyers submit by replying to the confirmation email
+  // instead, so there's nothing to track in-app for them.
+  if (user && product.feedback_credits > 0) {
     await db.from("feedback_credits").insert({
       user_id: user.id,
       order_id: order?.id ?? null,
@@ -126,13 +136,10 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     });
   }
 
-  // grants_mock_exam is tracked via the entitlements/orders trail for now —
-  // no dedicated mock-exam surface exists yet (that's a later milestone).
-
   await sendPurchaseConfirmationEmail(email, {
     productName: product.name,
     feedbackCredits: product.feedback_credits,
     grantsMockExam: product.grants_mock_exam,
-    loginUrl: `${baseUrl}/login`,
+    loginUrl: user ? `${baseUrl}/login` : null,
   });
 }
