@@ -125,7 +125,7 @@ export function CourseSidebar({ outline }: { outline: CourseOutline }) {
 
   return (
     <>
-      <aside className="hidden w-72 shrink-0 border-r border-line bg-surface-2 p-4 lg:block">
+      <aside className="hidden w-72 shrink-0 border-r border-line bg-surface-2 p-4 lg:block lg:h-full lg:overflow-y-auto">
         <SidebarNav
           outline={outline}
           activePageId={activePageId}
