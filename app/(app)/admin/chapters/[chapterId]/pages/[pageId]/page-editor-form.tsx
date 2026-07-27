@@ -31,7 +31,13 @@ export function PageEditorForm({
   async function handleSave() {
     setSaving(true);
     setMessage(null);
-    const result = await savePage(chapterId, pageId, { title, content, videoUrl });
+    // Tiptap's getJSON() return value isn't a fully "plain" object (likely
+    // due to how ProseMirror constructs node attrs internally) — passed
+    // directly, Next.js's Server Action argument serialization silently
+    // drops nested attrs (e.g. an inserted image's src). A JSON round-trip
+    // produces a genuinely plain object that survives the boundary intact.
+    const plainContent = JSON.parse(JSON.stringify(content));
+    const result = await savePage(chapterId, pageId, { title, content: plainContent, videoUrl });
     setSaving(false);
     setMessage(result.error ?? "Saved.");
   }
