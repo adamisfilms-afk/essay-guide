@@ -35,7 +35,7 @@ const FAQS = [
 
 export function FaqAccordion() {
   return (
-    <section id="faq" className="mx-auto max-w-[720px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 sm:pb-24">
+    <section id="faq" data-ga-section="faq" className="mx-auto max-w-[720px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 sm:pb-24">
       <div className="text-center">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Frequently asked questions</h2>
       </div>

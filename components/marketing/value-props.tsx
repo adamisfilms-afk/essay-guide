@@ -37,7 +37,7 @@ const VALUE_PROPS = [
 
 export function ValueProps() {
   return (
-    <section id="features" className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
+    <section id="features" data-ga-section="features" className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Everything you need for Section II</h2>
       </div>

@@ -6,7 +6,7 @@ import { StarRating } from "@/components/marketing/star-rating";
 
 export function Hero() {
   return (
-    <section className="bg-brand-50">
+    <section data-ga-section="hero" className="bg-brand-50">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col items-start gap-6">
           <h1 className="max-w-2xl text-4xl text-ink-900 sm:text-5xl">
@@ -46,7 +46,7 @@ export function Hero() {
               size="xl"
               nativeButton={false}
               render={
-                <Link href="/#pricing">
+                <Link href="/#pricing" data-ga-cta="hero-enrol">
                   Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
                 </Link>
               }
@@ -55,7 +55,11 @@ export function Hero() {
               variant="outline"
               size="xl"
               nativeButton={false}
-              render={<Link href="#watch-intro">See what&apos;s inside</Link>}
+              render={
+                <Link href="#watch-intro" data-ga-cta="hero-see-whats-inside">
+                  See what&apos;s inside
+                </Link>
+              }
             />
           </div>
           <div className="flex flex-wrap items-baseline gap-2">

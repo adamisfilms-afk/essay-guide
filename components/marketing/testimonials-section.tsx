@@ -27,7 +27,7 @@ const SAMPLE_TESTIMONIALS = [
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="bg-surface-2">
+    <section id="testimonials" data-ga-section="testimonials" className="bg-surface-2">
       <div className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">What students say</h2>

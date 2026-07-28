@@ -6,7 +6,7 @@ const STATS = [
 
 export function StatsRow() {
   return (
-    <section className="border-y border-line bg-surface-2">
+    <section data-ga-section="stats" className="border-y border-line bg-surface-2">
       <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-6 px-4 py-10 sm:px-6 sm:grid-cols-3">
         {STATS.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center gap-1 text-center">

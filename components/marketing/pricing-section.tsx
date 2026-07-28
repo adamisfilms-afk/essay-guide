@@ -28,7 +28,7 @@ export function PricingSection({ products }: { products: Product[] }) {
   const ordered = course ? [course, ...rest] : products;
 
   return (
-    <section id="pricing" className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
+    <section id="pricing" data-ga-section="pricing" className="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Enrol Now</h2>
         <p className="mt-3 text-ink-600">
@@ -90,7 +90,14 @@ export function PricingSection({ products }: { products: Product[] }) {
               </ul>
               <form action={createCheckoutSession} className="mt-auto">
                 <input type="hidden" name="slug" value={product.slug} />
-                <Button type="submit" size="xl" className="w-full">
+                <Button
+                  type="submit"
+                  size="xl"
+                  className="w-full"
+                  data-ga-cta={product.slug}
+                  data-ga-event="begin_checkout"
+                  data-ga-value={product.price_aud_cents / 100}
+                >
                   Buy now
                 </Button>
               </form>

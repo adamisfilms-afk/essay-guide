@@ -35,7 +35,7 @@ const CHAPTERS = [
 
 export function CurriculumAccordion() {
   return (
-    <section id="curriculum" className="bg-surface-2">
+    <section id="curriculum" data-ga-section="curriculum" className="bg-surface-2">
       <div className="mx-auto max-w-[720px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">

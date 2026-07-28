@@ -97,7 +97,7 @@ function EnrolCta({ label }: { label: string }) {
       size="lg"
       nativeButton={false}
       render={
-        <Link href="/#pricing">
+        <Link href="/#pricing" data-ga-cta="starter-pack-enrol">
           {label} <ArrowRightIcon className="size-4" aria-hidden="true" />
         </Link>
       }

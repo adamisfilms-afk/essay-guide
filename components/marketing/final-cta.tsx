@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function FinalCta() {
   return (
-    <section className="bg-brand-900">
+    <section data-ga-section="final-cta" className="bg-brand-900">
       <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-5 px-4 pt-10 pb-16 text-center sm:px-6 sm:pt-12 sm:pb-20">
         <h2 className="max-w-xl text-3xl text-white sm:text-4xl">
           Ready to score 70+ in Section II?
@@ -18,7 +18,7 @@ export function FinalCta() {
           className="bg-white text-brand-900 hover:bg-white/90"
           nativeButton={false}
           render={
-            <Link href="/#pricing">
+            <Link href="/#pricing" data-ga-cta="final-cta-enrol">
               Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
             </Link>
           }

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function BioSection() {
   return (
-    <section className="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
+    <section data-ga-section="bio" className="mx-auto max-w-2xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">Who&apos;s teaching this?</h2>
 
       <div className="mt-6 flex items-center gap-4">

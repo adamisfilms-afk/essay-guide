@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PromoPopup } from "@/components/marketing/promo-popup";
+import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
 
 const GA_MEASUREMENT_ID = "G-41K41X5V04";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <PromoPopup />
+        <AnalyticsTracker />
       </body>
     </html>
   );

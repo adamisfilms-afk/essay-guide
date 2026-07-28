@@ -98,7 +98,11 @@ export function PromoPopup() {
           className="w-full"
           nativeButton={false}
           render={
-            <Link href="/#pricing" onClick={() => handleOpenChange(false)}>
+            <Link
+              href="/#pricing"
+              data-ga-cta="promo-popup-shop-now"
+              onClick={() => handleOpenChange(false)}
+            >
               Shop now <ArrowRightIcon className="size-4" aria-hidden="true" />
             </Link>
           }

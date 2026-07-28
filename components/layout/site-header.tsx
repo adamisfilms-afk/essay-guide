@@ -69,7 +69,7 @@ export async function SiteHeader() {
                 className="shrink-0 px-6"
                 nativeButton={false}
                 render={
-                  <Link href="/#pricing">
+                  <Link href="/#pricing" data-ga-cta="navbar-enrol">
                     Enrol Now
                     <ArrowRightIcon className="size-4" aria-hidden="true" />
                   </Link>
