@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth/session";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EssayUploadForm } from "@/app/checkout/success/essay-upload-form";
+import { PurchaseTracker } from "@/components/analytics/purchase-tracker";
 
 function formatAud(cents: number) {
   return new Intl.NumberFormat("en-AU", {
@@ -24,13 +25,21 @@ export default async function CheckoutSuccessPage({
   const { data: order } = session_id
     ? await db
         .from("orders")
-        .select("amount_aud_cents, status, products(name, feedback_credits)")
+        .select("amount_aud_cents, status, products(slug, name, feedback_credits)")
         .eq("stripe_checkout_session_id", session_id)
         .maybeSingle()
     : { data: null };
 
   return (
     <section className="mx-auto flex max-w-md flex-col gap-6 px-4 py-16 sm:py-24">
+      {order && order.status === "paid" && session_id && order.products && (
+        <PurchaseTracker
+          transactionId={session_id}
+          value={order.amount_aud_cents / 100}
+          productSlug={order.products.slug}
+          productName={order.products.name}
+        />
+      )}
       <h1 className="text-3xl text-ink-900">
         {order ? "You're all set!" : "Thanks for your purchase"}
       </h1>
