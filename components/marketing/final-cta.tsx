@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { createCheckoutSession } from "@/app/checkout/actions";
 
 export function FinalCta() {
   return (
@@ -13,16 +13,18 @@ export function FinalCta() {
           Full course access from <span className="font-semibold text-white">$79</span>{" "}
           <span className="line-through opacity-70">$99</span>
         </p>
-        <Button
-          size="xl"
-          className="bg-white text-brand-900 hover:bg-white/90"
-          nativeButton={false}
-          render={
-            <Link href="/#pricing" data-ga-cta="final-cta-enrol">
-              Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
-            </Link>
-          }
-        />
+        <form action={createCheckoutSession}>
+          <input type="hidden" name="slug" value="course" />
+          <Button
+            type="submit"
+            size="xl"
+            className="bg-white text-brand-900 hover:bg-white/90"
+            data-ga-cta="final-cta-enrol"
+            data-ga-event="begin_checkout"
+          >
+            Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
+          </Button>
+        </form>
       </div>
     </section>
   );

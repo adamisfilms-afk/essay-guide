@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/marketing/star-rating";
+import { createCheckoutSession } from "@/app/checkout/actions";
 
 export function Hero() {
   return (
@@ -42,15 +43,17 @@ export function Hero() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Button
-              size="xl"
-              nativeButton={false}
-              render={
-                <Link href="/#pricing" data-ga-cta="hero-enrol">
-                  Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
-                </Link>
-              }
-            />
+            <form action={createCheckoutSession}>
+              <input type="hidden" name="slug" value="course" />
+              <Button
+                type="submit"
+                size="xl"
+                data-ga-cta="hero-enrol"
+                data-ga-event="begin_checkout"
+              >
+                Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
+              </Button>
+            </form>
             <Button
               variant="outline"
               size="xl"
@@ -66,7 +69,7 @@ export function Hero() {
             <span className="text-sm text-ink-600">From</span>
             <span className="text-lg font-semibold text-brand-700">$79</span>
             <span className="text-sm text-ink-400 line-through">$99</span>
-            <span className="text-xs text-ink-400">On sale until 1 August 2026</span>
+            <span className="text-xs text-ink-400">On sale until 9 August 2026</span>
           </div>
         </div>
 

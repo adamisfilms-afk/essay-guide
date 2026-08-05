@@ -12,8 +12,9 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-const PROMO_CODE = "GAMSAT10";
+const PROMO_CODE = "CLICK20";
 const STORAGE_KEY = "essay-guide-promo-last-shown";
+const SHOW_DELAY_MS = 15_000;
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
@@ -31,14 +32,11 @@ export function PromoPopup() {
       // localStorage unavailable (private browsing, etc.) — just skip.
       return;
     }
+    if (lastShown === todayKey()) return;
 
-    if (lastShown !== todayKey()) {
-      // Deciding initial visibility requires reading localStorage, which
-      // only exists client-side — this can't be done during SSR, so a
-      // post-mount effect is the correct (not avoidable) way to set it.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setOpen(true);
-    }
+    const timer = setTimeout(() => setOpen(true), SHOW_DELAY_MS);
+
+    return () => clearTimeout(timer);
   }, []);
 
   function handleOpenChange(next: boolean) {
@@ -69,9 +67,9 @@ export function PromoPopup() {
           <p className="w-fit rounded-full bg-orange px-2.5 py-0.5 text-xs font-medium text-ink-900">
             Limited time
           </p>
-          <DialogTitle className="text-xl">Save 10% today</DialogTitle>
+          <DialogTitle className="text-xl">Save 20% today</DialogTitle>
           <DialogDescription>
-            Use this code at checkout for 10% off any purchase, including the
+            Use this code at checkout for 20% off any purchase, including the
             course.
           </DialogDescription>
         </DialogHeader>

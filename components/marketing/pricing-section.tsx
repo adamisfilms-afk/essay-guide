@@ -61,7 +61,7 @@ export function PricingSection({ products }: { products: Product[] }) {
                       <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
                       <p className="text-lg text-ink-400 line-through">{formatAud(9900)}</p>
                     </div>
-                    <p className="text-xs text-ink-400">On sale until 1 August 2026</p>
+                    <p className="text-xs text-ink-400">On sale until 9 August 2026</p>
                   </>
                 ) : (
                   <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>

@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { getSession } from "@/lib/auth/session";
 import { signOut } from "@/app/login/actions";
+import { createCheckoutSession } from "@/app/checkout/actions";
 
 const NAV_LINKS = [
   { href: "/#curriculum", label: "Course" },
   { href: "/#features", label: "Features" },
+  { href: "/#pricing", label: "Essay Feedback" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/#faq", label: "FAQ" },
 ];
@@ -64,17 +66,19 @@ export async function SiteHeader() {
                 nativeButton={false}
                 render={<Link href="/login">Sign in</Link>}
               />
-              <Button
-                size="lg"
-                className="shrink-0 px-6"
-                nativeButton={false}
-                render={
-                  <Link href="/#pricing" data-ga-cta="navbar-enrol">
-                    Enrol Now
-                    <ArrowRightIcon className="size-4" aria-hidden="true" />
-                  </Link>
-                }
-              />
+              <form action={createCheckoutSession}>
+                <input type="hidden" name="slug" value="course" />
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="shrink-0 px-6"
+                  data-ga-cta="navbar-enrol"
+                  data-ga-event="begin_checkout"
+                >
+                  Enrol Now
+                  <ArrowRightIcon className="size-4" aria-hidden="true" />
+                </Button>
+              </form>
             </>
           )}
           <MobileNav links={NAV_LINKS} session={session} signOutAction={signOut} />

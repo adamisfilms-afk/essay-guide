@@ -21,13 +21,13 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <PricingSection products={products ?? []} />
       <VideoSection />
       <StatsRow />
       <ValueProps />
       <CurriculumAccordion />
       <BioSection />
       <TestimonialsSection />
-      <PricingSection products={products ?? []} />
       <FaqAccordion />
       <FinalCta />
     </>
