@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { CopyIcon, CheckIcon, ArrowRightIcon } from "lucide-react";
 import {
   Dialog,
@@ -11,6 +10,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { createCheckoutSession } from "@/app/checkout/actions";
 
 const PROMO_CODE = "CLICK20";
 const STORAGE_KEY = "essay-guide-promo-last-shown";
@@ -91,20 +91,25 @@ export function PromoPopup() {
           )}
         </button>
 
-        <Button
-          size="lg"
-          className="w-full"
-          nativeButton={false}
-          render={
-            <Link
-              href="/#pricing"
-              data-ga-cta="promo-popup-shop-now"
-              onClick={() => handleOpenChange(false)}
-            >
-              Shop now <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </Link>
-          }
-        />
+        <form action={createCheckoutSession} className="w-full">
+          <input type="hidden" name="slug" value="course" />
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            data-ga-cta="promo-popup-enrol"
+            data-ga-event="begin_checkout"
+            onClick={() => {
+              try {
+                localStorage.setItem(STORAGE_KEY, todayKey());
+              } catch {
+                // ignore
+              }
+            }}
+          >
+            Enrol Now <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </Button>
+        </form>
       </DialogContent>
     </Dialog>
   );
