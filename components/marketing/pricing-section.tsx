@@ -57,11 +57,8 @@ export function PricingSection({ products }: { products: Product[] }) {
                 <h3 className="text-xl text-ink-900">{formatName(product.name)}</h3>
                 {isCourse ? (
                   <>
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
-                      <p className="text-lg text-ink-400 line-through">{formatAud(9900)}</p>
-                    </div>
-                    <p className="text-xs text-ink-400">On sale until 9 August 2026</p>
+                    <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
+                    <p className="text-xs text-ink-400">+ free essay feedback for limited time</p>
                   </>
                 ) : (
                   <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>

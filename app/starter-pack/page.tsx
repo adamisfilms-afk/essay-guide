@@ -224,9 +224,9 @@ export default function StarterPackPage() {
 
         <Card className="flex flex-col items-center gap-4 border-orange bg-orange-50 p-6 text-center ring-2 ring-orange">
           <p className="text-sm text-ink-700">
-            P.S. Want the full guide? I&apos;ve dropped the GAMSAT Essay Guide to
-            $79 for the September cohort until 9 August 2026 (it&apos;s normally
-            $99) - everything in one place + 2 live essay writing workshops! 👇
+            P.S. Want the full guide? The GAMSAT Essay Guide is $99 for the
+            September cohort - everything in one place + 2 live essay writing
+            workshops + free essay feedback for a limited time! 👇
           </p>
           <EnrolCta label="Enrol Now" />
         </Card>
