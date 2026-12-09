@@ -36,7 +36,7 @@ export const PRICE_WINDOWS: readonly PriceWindow[] = [
   {
     key: "launch",
     endsAt: new Date("2027-01-03T12:59:00Z"), // Sun 3 Jan 2027, 11:59pm AEDT
-    prices: { course: 6900, "course-feedback": 8900, complete: 17900 },
+    prices: { course: 6900, "course-feedback": 9900, complete: 17900 },
   },
   {
     key: "early",

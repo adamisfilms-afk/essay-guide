@@ -14,7 +14,7 @@ test("launch prices apply up to the first changeover", () => {
   const now = at("2027-01-03T12:58:59Z");
   assert.equal(getPriceWindow(now).key, "launch");
   assert.equal(getCurrentPrice("course", now).amount, 6900);
-  assert.equal(getCurrentPrice("course-feedback", now).amount, 8900);
+  assert.equal(getCurrentPrice("course-feedback", now).amount, 9900);
   assert.equal(getCurrentPrice("complete", now).amount, 17900);
 });
 
