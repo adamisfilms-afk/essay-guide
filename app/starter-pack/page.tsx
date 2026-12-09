@@ -225,8 +225,7 @@ export default function StarterPackPage() {
         <Card className="flex flex-col items-center gap-4 border-orange bg-orange-50 p-6 text-center ring-2 ring-orange">
           <p className="text-sm text-ink-700">
             P.S. Want the full guide? The GAMSAT Essay Guide is $69 for the
-            September cohort - everything in one place + free essay feedback
-            for a limited time! 👇
+            September cohort - everything in one place! 👇
           </p>
           <EnrolCta label="Enrol Now" />
         </Card>

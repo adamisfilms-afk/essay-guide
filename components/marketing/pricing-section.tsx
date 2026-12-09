@@ -55,14 +55,7 @@ export function PricingSection({ products }: { products: Product[] }) {
               )}
               <div className="flex flex-col gap-1">
                 <h3 className="text-xl text-ink-900">{formatName(product.name)}</h3>
-                {isCourse ? (
-                  <>
-                    <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
-                    <p className="text-xs text-ink-400">+ free essay feedback for limited time</p>
-                  </>
-                ) : (
-                  <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
-                )}
+                <p className="text-3xl text-brand-700">{formatAud(product.price_aud_cents)}</p>
               </div>
               <ul className="flex flex-col gap-2 text-sm text-ink-600">
                 {isCourse && (

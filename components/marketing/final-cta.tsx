@@ -10,8 +10,7 @@ export function FinalCta() {
           Ready to score 70+ in Section II?
         </h2>
         <p className="text-brand-100">
-          Full course access from <span className="font-semibold text-white">$69</span>{" "}
-          <span className="opacity-70">+ free essay feedback for limited time</span>
+          Full course access from <span className="font-semibold text-white">$69</span>
         </p>
         <form action={createCheckoutSession}>
           <input type="hidden" name="slug" value="course" />
