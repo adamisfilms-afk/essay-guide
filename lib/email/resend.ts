@@ -47,12 +47,14 @@ export async function sendPurchaseConfirmationEmail(
     productName: string;
     feedbackCredits: number;
     grantsMockExam: boolean;
+    grantsLiveWorkshop?: boolean;
     loginUrl: string | null;
   }
 ) {
   const resend = getClient();
   const from = process.env.RESEND_FROM_EMAIL ?? "The Essay Guide <onboarding@resend.dev>";
-  const { productName, feedbackCredits, grantsMockExam, loginUrl } = options;
+  const { productName, feedbackCredits, grantsMockExam, grantsLiveWorkshop, loginUrl } = options;
+  const workshopLine = "Your purchase includes access to the live workshop. We'll email you the details and join link before the session, and they will also appear on your dashboard.";
 
   const includesFeedback = feedbackCredits > 0 || grantsMockExam;
   const feedbackLine = grantsMockExam
@@ -74,6 +76,10 @@ export async function sendPurchaseConfirmationEmail(
       feedbackLine,
       `To submit your essay, just reply to this email (or send a new one to ${SUBMIT_ESSAY_EMAIL}) with your essay attached as a PDF or DOCX, and we'll get back to you.`
     );
+  }
+
+  if (grantsLiveWorkshop) {
+    lines.push("", workshopLine);
   }
 
   const text = lines.join("\n");
@@ -116,6 +122,19 @@ export async function sendPurchaseConfirmationEmail(
       </table>`
     : "";
 
+  const workshopBlock = grantsLiveWorkshop
+    ? `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0 0; background-color: #F1F7F6; border-radius: 10px;">
+        <tr>
+          <td style="padding: 20px 24px;">
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #12151A;">
+              ${escapeHtml(workshopLine)}
+            </p>
+          </td>
+        </tr>
+      </table>`
+    : "";
+
   const html = `
 <!DOCTYPE html>
 <html>
@@ -134,6 +153,7 @@ export async function sendPurchaseConfirmationEmail(
                 </h1>
                 ${loginBlock}
                 ${feedbackBlock}
+                ${workshopBlock}
               </td>
             </tr>
             <tr>

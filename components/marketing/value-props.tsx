@@ -3,7 +3,6 @@ import {
   WalletIcon,
   ListChecksIcon,
   FileCheckIcon,
-  PresentationIcon,
   GraduationCapIcon,
 } from "lucide-react";
 
@@ -11,17 +10,12 @@ const VALUE_PROPS = [
   {
     icon: WalletIcon,
     title: "Affordable",
-    description: "One clear price for the full course, with feedback and mock exams as optional add-ons.",
+    description: "Three simple options for the full course, with extra feedback and mock exams as add-ons.",
   },
   {
     icon: ListChecksIcon,
     title: "Structured curriculum",
     description: "4 chapters, 18 lessons, built around a repeatable essay-writing system for Section II.",
-  },
-  {
-    icon: PresentationIcon,
-    title: "Live workshops",
-    description: "2 hands-on live workshops to practise the system in real time, not just watch it.",
   },
   {
     icon: FileCheckIcon,

@@ -3,9 +3,9 @@ import Image from "next/image";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/marketing/star-rating";
-import { createCheckoutSession } from "@/app/checkout/actions";
+import { formatAud, type CurrentPrice } from "@/lib/pricing/schedule";
 
-export function Hero() {
+export function Hero({ coursePrice }: { coursePrice: CurrentPrice }) {
   return (
     <section data-ga-section="hero" className="bg-brand-50">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:grid-cols-2 lg:items-start">
@@ -43,17 +43,15 @@ export function Hero() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <form action={createCheckoutSession}>
-              <input type="hidden" name="slug" value="course" />
-              <Button
-                type="submit"
-                size="xl"
-                data-ga-cta="hero-enrol"
-                data-ga-event="begin_checkout"
-              >
-                Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
-              </Button>
-            </form>
+            <Button
+              size="xl"
+              nativeButton={false}
+              render={
+                <Link href="#pricing" data-ga-cta="hero-enrol">
+                  Enrol Now <ArrowRightIcon className="size-5" aria-hidden="true" />
+                </Link>
+              }
+            />
             <Button
               variant="outline"
               size="xl"
@@ -67,8 +65,10 @@ export function Hero() {
           </div>
           <div className="flex flex-wrap items-baseline gap-2">
             <span className="text-sm text-ink-600">From</span>
-            <span className="text-lg font-semibold text-brand-700">$99</span>
-            <span className="text-xs text-ink-400">+ free essay feedback for limited time</span>
+            {coursePrice.onSale && (
+              <s className="text-sm text-ink-400">{formatAud(coursePrice.fullAmount)}</s>
+            )}
+            <span className="text-lg font-semibold text-brand-700">{formatAud(coursePrice.amount)}</span>
           </div>
         </div>
 

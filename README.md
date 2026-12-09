@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment variables
+
+Set these in `.env.local` (or pull them from Vercel with `npx vercel env pull .env.local`). Never commit real values.
+
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase admin key (server only) |
+| `STRIPE_SECRET_KEY` | Stripe payments |
+| `STRIPE_WEBHOOK_SECRET` | Verifying Stripe webhook events |
+| `RESEND_API_KEY` | Sending emails |
+| `RESEND_FROM_EMAIL` | Sender address for emails |
+| `OWNER_EMAIL` | Inbox notified when an essay is uploaded |
+| `BLOB_READ_WRITE_TOKEN` | Private Vercel Blob store (essay uploads) |
+| `BLOB_PUBLIC_READ_WRITE_TOKEN` | Public Vercel Blob store (lesson images) |
+| `SESSION_SECRET` | Signing login sessions |
+| `UNSUBSCRIBE_SECRET` | Signing email unsubscribe links |
+| `SITE_URL` | Base URL for links in emails |
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

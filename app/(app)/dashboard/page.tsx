@@ -9,12 +9,23 @@ export default async function DashboardPage() {
   const session = await getSession();
   const db = createAdminClient();
 
-  const [{ total, completed, percent }, next, outline, { data: credits }] = await Promise.all([
-    getOverallProgress(session!.sub),
-    getNextIncompletePage(session!.sub),
-    getCourseOutline(session!.sub),
-    db.from("feedback_credits").select("remaining").eq("user_id", session!.sub),
-  ]);
+  const [{ total, completed, percent }, next, outline, { data: credits }, { data: workshopOrders }] =
+    await Promise.all([
+      getOverallProgress(session!.sub),
+      getNextIncompletePage(session!.sub),
+      getCourseOutline(session!.sub),
+      db.from("feedback_credits").select("remaining").eq("user_id", session!.sub),
+      db
+        .from("orders")
+        .select("id, products!inner(grants_live_workshop)")
+        .eq("user_id", session!.sub)
+        .eq("status", "paid")
+        .eq("products.grants_live_workshop", true)
+        .limit(1),
+    ]);
+
+  const hasLiveWorkshop = (workshopOrders ?? []).length > 0;
+  const workshopUrl = process.env.LIVE_WORKSHOP_URL;
 
   const remainingCredits = (credits ?? []).reduce((sum, c) => sum + c.remaining, 0);
   const nextPageTitle = next
@@ -57,6 +68,27 @@ export default async function DashboardPage() {
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-2">
+        {hasLiveWorkshop && (
+          <Card className="flex flex-col gap-2 p-6 shadow-sm">
+            <h2 className="text-lg text-ink-900">Live workshop</h2>
+            {workshopUrl ? (
+              <Button
+                variant="outline"
+                className="self-start"
+                nativeButton={false}
+                render={
+                  <a href={workshopUrl} target="_blank" rel="noopener noreferrer">
+                    Join the workshop
+                  </a>
+                }
+              />
+            ) : (
+              <p className="text-sm text-ink-600">
+                We&apos;ll email you the details and join link before the session.
+              </p>
+            )}
+          </Card>
+        )}
         {remainingCredits > 0 && (
           <Card className="flex flex-col gap-2 p-6 shadow-sm">
             <h2 className="text-lg text-ink-900">Essay feedback</h2>
