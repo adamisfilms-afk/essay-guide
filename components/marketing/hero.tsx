@@ -67,8 +67,7 @@ export function Hero() {
           </div>
           <div className="flex flex-wrap items-baseline gap-2">
             <span className="text-sm text-ink-600">From</span>
-            <span className="text-lg font-semibold text-brand-700">$99</span>
-            <span className="text-xs text-ink-400">+ free essay feedback for limited time</span>
+            <span className="text-lg font-semibold text-brand-700">$69</span>
           </div>
         </div>
 

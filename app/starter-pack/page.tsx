@@ -129,7 +129,7 @@ export default function StarterPackPage() {
       <section className="mx-auto max-w-[720px] px-4 py-10 sm:px-6">
         <Card className="flex flex-col items-center gap-4 border-orange bg-orange-50 p-6 text-center ring-2 ring-orange">
           <p className="text-ink-900">
-            Want access to the complete Section 2 Prep Course + 2 Live Workshops?
+            Want access to the complete Section 2 Prep Course?
           </p>
           <EnrolCta label="Enrol in the GAMSAT Essay Guide Now!" />
         </Card>
@@ -224,9 +224,9 @@ export default function StarterPackPage() {
 
         <Card className="flex flex-col items-center gap-4 border-orange bg-orange-50 p-6 text-center ring-2 ring-orange">
           <p className="text-sm text-ink-700">
-            P.S. Want the full guide? The GAMSAT Essay Guide is $99 for the
-            September cohort - everything in one place + 2 live essay writing
-            workshops + free essay feedback for a limited time! 👇
+            P.S. Want the full guide? The GAMSAT Essay Guide is $69 for the
+            September cohort - everything in one place + free essay feedback
+            for a limited time! 👇
           </p>
           <EnrolCta label="Enrol Now" />
         </Card>

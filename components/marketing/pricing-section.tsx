@@ -68,7 +68,7 @@ export function PricingSection({ products }: { products: Product[] }) {
                 {isCourse && (
                   <li className="flex items-center gap-2">
                     <CheckIcon className="size-4 shrink-0 text-brand-700" />
-                    Full LMS access - 4 chapters, 18 lessons, plus 2 live workshops
+                    Full LMS access - 4 chapters, 18 lessons
                   </li>
                 )}
                 {product.feedback_credits > 0 && (
