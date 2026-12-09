@@ -4,7 +4,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getOverallProgress, getNextIncompletePage, getCourseOutline } from "@/lib/lms/progress";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { LIVE_WORKSHOP } from "@/lib/pricing/schedule";
 
 export default async function DashboardPage() {
   const session = await getSession();
@@ -72,7 +71,6 @@ export default async function DashboardPage() {
         {hasLiveWorkshop && (
           <Card className="flex flex-col gap-2 p-6 shadow-sm">
             <h2 className="text-lg text-ink-900">Live workshop</h2>
-            <p className="text-sm text-ink-600">{LIVE_WORKSHOP.label}</p>
             {workshopUrl ? (
               <Button
                 variant="outline"
@@ -86,7 +84,7 @@ export default async function DashboardPage() {
               />
             ) : (
               <p className="text-sm text-ink-600">
-                We&apos;ll email you the join link before the session.
+                We&apos;ll email you the details and join link before the session.
               </p>
             )}
           </Card>

@@ -59,12 +59,6 @@ export const ADDON_PRICES: Record<AddonSlug, number> = {
   "mock-exam": 12000,
 };
 
-export const LIVE_WORKSHOP = {
-  // Sun 14 Feb 2027, 7:30pm AEDT
-  startsAt: new Date("2027-02-14T08:30:00Z"),
-  label: "Sun 14 Feb 2027, 7:30pm AEDT",
-};
-
 export function isTierSlug(slug: string): slug is TierSlug {
   return (TIER_SLUGS as readonly string[]).includes(slug);
 }

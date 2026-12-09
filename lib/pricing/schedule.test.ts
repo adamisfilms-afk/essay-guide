@@ -6,7 +6,6 @@ import {
   allLookupKeys,
   formatAud,
   formatDeadline,
-  LIVE_WORKSHOP,
 } from "./schedule";
 
 const at = (iso: string) => new Date(iso);
@@ -73,5 +72,4 @@ test("lookup keys are unique", () => {
 test("formatting", () => {
   assert.equal(formatAud(6900), "$69");
   assert.equal(formatAud(17950), "$179.50");
-  assert.equal(formatDeadline(LIVE_WORKSHOP.startsAt), "Sun 14 Feb, 7:30pm AEDT");
 });

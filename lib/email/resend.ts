@@ -1,6 +1,5 @@
 import "server-only";
 import { Resend } from "resend";
-import { LIVE_WORKSHOP } from "@/lib/pricing/schedule";
 
 let client: Resend | null = null;
 
@@ -55,7 +54,7 @@ export async function sendPurchaseConfirmationEmail(
   const resend = getClient();
   const from = process.env.RESEND_FROM_EMAIL ?? "The Essay Guide <onboarding@resend.dev>";
   const { productName, feedbackCredits, grantsMockExam, grantsLiveWorkshop, loginUrl } = options;
-  const workshopLine = `Your purchase includes access to the live workshop on ${LIVE_WORKSHOP.label}. We'll email you the join link before the session, and it will also appear on your dashboard.`;
+  const workshopLine = "Your purchase includes access to the live workshop. We'll email you the details and join link before the session, and they will also appear on your dashboard.";
 
   const includesFeedback = feedbackCredits > 0 || grantsMockExam;
   const feedbackLine = grantsMockExam

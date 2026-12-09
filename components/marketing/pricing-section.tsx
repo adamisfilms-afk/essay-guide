@@ -4,7 +4,6 @@ import { CheckIcon } from "lucide-react";
 import {
   formatAud,
   formatDeadline,
-  LIVE_WORKSHOP,
   type AddonSlug,
   type CurrentPrice,
   type TierSlug,
@@ -40,7 +39,7 @@ const TIERS: Tier[] = [
       "Full course - 4 chapters, 18 lessons",
       "Past workshop recordings",
       "3 essay feedback credits",
-      `Live workshop - ${LIVE_WORKSHOP.label}`,
+      "Live workshop access",
     ],
   },
 ];
