@@ -45,12 +45,15 @@ export async function createCheckoutForProduct(options: {
   const db = createAdminClient();
   const { data: product } = await db
     .from("products")
-    .select("slug, name, active")
+    .select("slug, name")
     .eq("slug", slug)
     .maybeSingle();
 
-  if (!product || !product.active) {
-    throw new Error(`Product ${slug} is missing or inactive in the database`);
+  // The price schedule decides what is for sale; the database row only has
+  // to exist so the webhook can fulfil the order. (`active` is left alone so
+  // older site versions that list active products aren't affected.)
+  if (!product) {
+    throw new Error(`Product ${slug} is missing from the database`);
   }
 
   const stripe = getStripe();
