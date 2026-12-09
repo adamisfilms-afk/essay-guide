@@ -10,7 +10,7 @@ const VALUE_PROPS = [
   {
     icon: WalletIcon,
     title: "Affordable",
-    description: "One clear price for the full course, with feedback and mock exams as optional add-ons.",
+    description: "Three simple options for the full course, with extra feedback and mock exams as add-ons.",
   },
   {
     icon: ListChecksIcon,

@@ -346,6 +346,8 @@ export type Database = {
           active: boolean
           created_at: string
           feedback_credits: number
+          grants_course: boolean
+          grants_live_workshop: boolean
           grants_mock_exam: boolean
           id: string
           name: string
@@ -357,6 +359,8 @@ export type Database = {
           active?: boolean
           created_at?: string
           feedback_credits?: number
+          grants_course?: boolean
+          grants_live_workshop?: boolean
           grants_mock_exam?: boolean
           id?: string
           name: string
@@ -368,6 +372,8 @@ export type Database = {
           active?: boolean
           created_at?: string
           feedback_credits?: number
+          grants_course?: boolean
+          grants_live_workshop?: boolean
           grants_mock_exam?: boolean
           id?: string
           name?: string

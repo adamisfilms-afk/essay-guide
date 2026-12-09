@@ -61,7 +61,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
 
   const { data: product } = await db
     .from("products")
-    .select("id, slug, name, feedback_credits, grants_mock_exam")
+    .select("id, slug, name, feedback_credits, grants_mock_exam, grants_course, grants_live_workshop")
     .eq("slug", productSlug)
     .maybeSingle();
 
@@ -70,11 +70,11 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     return;
   }
 
-  // Only the course itself grants LMS access. Feedback-only/mock-exam
+  // Only the course tiers grant LMS access. Feedback-only/mock-exam
   // purchases are fulfilled entirely by email (reply-to-submit), so they
   // don't need a login account — only create one if the product warrants
   // it, or if the buyer already has an account for another reason.
-  const grantsLmsAccess = product.slug === "course";
+  const grantsLmsAccess = product.grants_course;
 
   let { data: user } = await db
     .from("users")
@@ -140,6 +140,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session, baseUrl
     productName: product.name,
     feedbackCredits: product.feedback_credits,
     grantsMockExam: product.grants_mock_exam,
+    grantsLiveWorkshop: product.grants_live_workshop,
     loginUrl: user ? `${baseUrl}/login` : null,
   });
 }
